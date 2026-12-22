@@ -56,7 +56,6 @@ Your instructor will give you:
 | `bin\flag.txt` | the flag `win()` prints |
 | `heapnotes_client.py` | **a complete Python client**; see below |
 | `exploit_template.py` | a starting point for your scripts |
-| `src\heapnotes.c` | the source (only in source-review classes) |
 
 ## Talking to the program
 
@@ -191,7 +190,7 @@ Commands: `new`, `edit`, `append`, `show`, `delete`, `admin`.
 
 You can't hard-code `win()`'s address this time. Questions:
 
-1. Read `edit` closely (in the source or the disassembly). What is the
+1. Read `edit` closely in the disassembly. What is the
    value of `note->len` after `edit` with more data than `cap`?
 2. With that bug, what does `show` print? What sits right after a
    note's data buffer on the heap? Create two notes and look.
@@ -254,16 +253,16 @@ Commands: `new`, `edit`, `show`, `delete`, `link`, `list`, `admin`.
 
 ## Bonus challenges
 
-* **Patch it:** fix the bugs in `src\heapnotes.c`, rebuild, and show that
-  your exploits fail. For Level 3 there is more than one correct fix
+* **Design the fix:** write pseudocode that fixes each bug, and explain
+  which step of your exploit it would break. For Level 3 there is more than one correct fix
   (reference counting, copy-on-link, or invalidating links on delete).
   Compare them.
-* **Mitigations:** rebuild Level 2 with `/guard:cf` (Control Flow Guard)
-  and run your exploit again. What exit code do you get? `print_note` is
-  an allowed indirect-call target but `win` is not. What is different
-  about how the program uses those two functions? Find a one-line source
-  change that makes your exploit work under CFG again, and explain what
-  that tells you about how precise CFG is.
+* **Mitigations:** suppose Level 2 had been built with `/guard:cf`
+  (Control Flow Guard). Where would your exploit fail, and with what exit
+  code? `print_note` would be an allowed indirect-call target but `win`
+  would not. What is different about how the program uses those two
+  functions? What would have to change for `win` to become an allowed
+  target, and what does that tell you about how precise CFG is?
 * **Allocator internals:** in WinDbg, run `!heap -a <heap>` and `dt
   ntdll!_HEAP_ENTRY` on the chunk header you leaked. Why can't you read
   its `Size` field directly?
